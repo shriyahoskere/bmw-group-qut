@@ -1,26 +1,54 @@
+/* app/globals.css
+   ---------------------------------------------------------------------
+   Site-wide styles. Most styling is done with Tailwind utility classes
+   directly in the components; this file only sets the font, dark
+   background, and a few small base rules.
+   --------------------------------------------------------------------- */
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
+  height: 100%;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  /* Helvetica Neue is bundled on macOS/iOS. On Windows/Linux it falls
+     back through this chain. -5% tracking is set on every text element
+     via the `tracking-tightish` utility class below. */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.05em;
+
+  /* Stops a horizontal scrollbar appearing when content is offscreen
+     (e.g. during the focus-mode transition). */
+  overflow-x: hidden;
+}
+
+/* Smooth out font rendering on retina screens. */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* When the user clicks on a button or text input, browsers add a default
+   blue focus outline. We replace it with a subtle white one that fits
+   the dark theme. */
+:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+/* A small "blink" animation used on the loading state. */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+.pulse-soft {
+  animation: pulse-soft 1.4s ease-in-out infinite;
 }
